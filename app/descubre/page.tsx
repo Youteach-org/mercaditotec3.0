@@ -159,7 +159,7 @@ export default function DescubrePage() {
               onChange={(event) => { setSearch(event.target.value); setLimit(BATCH_SIZE); }}
             />
           </form>
-          <Link href={firebaseUser ? "/descubre/publicar" : "/login"} className="discover-publish">
+          <Link prefetch={false} href={firebaseUser ? "/descubre/publicar" : "/login"} className="discover-publish">
             <span aria-hidden="true">＋</span> Publicar
           </Link>
           {!loading && !error && (
@@ -223,7 +223,7 @@ export default function DescubrePage() {
           <p>Productos de la comunidad <span aria-hidden="true">♡</span></p>
           <div className="discover-intro-actions">
             <QrShareButton title="Mercadito Tec" url="https://mercaditotec.store/" label="Compartir Mercadito con QR" iconOnly />
-          <Link href={firebaseUser ? "/marketplace" : "/login"} prefetch={false}>Ver tiendas <span aria-hidden="true">↗</span></Link>
+          <Link prefetch={false} href={firebaseUser ? "/marketplace" : "/login"}>Ver tiendas <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export default function DescubrePage() {
           <div className="discover-empty">
             <h2>{search || filter !== "all" ? "No encontramos coincidencias" : "Pronto descubrirás más productos"}</h2>
             <p>{search || filter !== "all" ? "Prueba otra búsqueda o explora todas las categorías." : "Las publicaciones nuevas aparecerán aquí después de superar la revisión de seguridad."}</p>
-            <Link href={firebaseUser ? "/marketplace" : "/login"}>Mientras tanto, conoce las tiendas →</Link>
+            <Link prefetch={false} href={firebaseUser ? "/marketplace" : "/login"}>Mientras tanto, conoce las tiendas →</Link>
           </div>
         ) : (
           <>
@@ -254,7 +254,7 @@ export default function DescubrePage() {
 
         {!firebaseUser && (
           <p className="discover-visitor-notice" role="note">
-            Puedes explorar los productos. Para consultar detalles, contactar o comprar, <Link href="/login">inicia sesión</Link> o <Link href="/register">crea tu cuenta</Link>.
+            Puedes explorar los productos. Para consultar detalles, contactar o comprar, <Link prefetch={false} href="/login">inicia sesión</Link> o <Link prefetch={false} href="/register">crea tu cuenta</Link>.
           </p>
         )}
 

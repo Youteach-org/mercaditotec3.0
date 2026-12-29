@@ -70,7 +70,7 @@ export default function ConfiguracionPage() {
         <section className="rounded-3xl border border-[#f2d9a9] bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-xl font-black">🔔 Notificaciones</h2>
           <p className="mt-2 text-sm text-slate-700">Tus pedidos, mensajes, movimientos de tiendas y avisos administrativos se registran en MercaditoTec.</p>
-          <Link href="/notifications" className="mt-4 inline-flex rounded-xl bg-[#ffd54c] px-4 py-3 font-black text-[#123d82]">
+          <Link prefetch={false} href="/notifications" className="mt-4 inline-flex rounded-xl bg-[#ffd54c] px-4 py-3 font-black text-[#123d82]">
             Abrir centro de notificaciones
           </Link>
 
@@ -104,9 +104,9 @@ export default function ConfiguracionPage() {
         <section className="rounded-3xl border border-[#f2d9a9] bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-xl font-black">👤 Cuenta y privacidad</h2>
           <nav className="mt-4 grid gap-3" aria-label="Cuenta y privacidad">
-            <Link href="/profile" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Perfil, datos y contraseña →</Link>
-            <Link href="/configuracion/privacidad" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Privacidad y derechos ARCO →</Link>
-            <Link href="/terms" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Condiciones de uso →</Link>
+            <Link prefetch={false} href="/profile" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Perfil, datos y contraseña →</Link>
+            <Link prefetch={false} href="/configuracion/privacidad" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Privacidad y derechos ARCO →</Link>
+            <Link prefetch={false} href="/terms" className="rounded-2xl border border-[#f2d9a9] px-4 py-3 font-bold hover:bg-[#fff9ee]">Condiciones de uso →</Link>
           </nav>
         </section>
 

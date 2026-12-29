@@ -156,7 +156,7 @@ export default function AdminHomePage() {
             );
 
             return card.href ? (
-              <Link
+              <Link prefetch={false}
                 key={card.title}
                 href={card.href}
                 className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
@@ -175,7 +175,7 @@ export default function AdminHomePage() {
         </section>
 
         <section className="flex flex-wrap gap-3 rounded-2xl bg-white p-5 shadow-sm">
-          <Link
+          <Link prefetch={false}
             href="/marketplace"
             className="rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-bold text-gray-800 hover:bg-gray-50"
           >

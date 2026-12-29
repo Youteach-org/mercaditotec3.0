@@ -113,11 +113,11 @@ export default function MyStoresPage() {
         <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-md">
           <h1 className="text-3xl font-bold text-gray-900">myStores</h1>
           <p className="mt-3 text-gray-600">Necesitas iniciar sesión para administrar tus tiendas.</p>
-          <Link href="/login" className="mt-6 inline-flex rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
+          <Link prefetch={false} href="/login" className="mt-6 inline-flex rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
             Iniciar sesión
           </Link>
           <div className="mt-5">
-            <Link href="/marketplace" className="text-sm font-semibold text-blue-700 hover:underline">← Volver al Mercadito</Link>
+            <Link prefetch={false} href="/marketplace" className="text-sm font-semibold text-blue-700 hover:underline">← Volver al Mercadito</Link>
           </div>
         </div>
       </main>
@@ -134,7 +134,7 @@ export default function MyStoresPage() {
               <p className="mt-1 text-gray-600">Administra tus tiendas, continúa borradores y revisa el estado de cada solicitud.</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/mystore/orders" className="rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-700">
+              <Link prefetch={false} href="/mystore/orders" className="rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-700">
                 Pedidos recibidos
               </Link>
               <button type="button" onClick={() => void createStore()} disabled={creating || !canCreateStore} className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:bg-blue-400">
@@ -181,11 +181,11 @@ export default function MyStoresPage() {
                 )}
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <Link href={`/mystore/${store.id}`} className="inline-flex rounded-xl bg-slate-900 px-4 py-2.5 font-semibold text-white hover:bg-slate-800">
+                  <Link prefetch={false} href={`/mystore/${store.id}`} className="inline-flex rounded-xl bg-slate-900 px-4 py-2.5 font-semibold text-white hover:bg-slate-800">
                     {store.status === "draft" ? "Continuar" : "Administrar"}
                   </Link>
                   {store.status === "active" && store.slug && (
-                    <Link href={`/marketplace/stores/${store.slug}`} className="inline-flex rounded-xl border border-emerald-200 px-4 py-2.5 font-semibold text-emerald-700 hover:bg-emerald-50">
+                    <Link prefetch={false} href={`/marketplace/stores/${store.slug}`} className="inline-flex rounded-xl border border-emerald-200 px-4 py-2.5 font-semibold text-emerald-700 hover:bg-emerald-50">
                       Ver tienda pública
                     </Link>
                   )}
@@ -208,7 +208,7 @@ export default function MyStoresPage() {
           </section>
         )}
 
-        <div><Link href="/marketplace" className="text-sm font-semibold text-blue-700 hover:underline">← Volver al Mercadito</Link></div>
+        <div><Link prefetch={false} href="/marketplace" className="text-sm font-semibold text-blue-700 hover:underline">← Volver al Mercadito</Link></div>
       </div>
     </main>
   );
