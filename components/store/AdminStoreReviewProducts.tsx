@@ -131,7 +131,7 @@ export default function AdminStoreReviewProducts({ user, storeId }: Props) {
             return (
               <article key={product.id} className="rounded-2xl border border-gray-200 p-4">
                 {product.imageUrls[0] ? (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={product.imageUrls[0]}
                     alt={product.title}
                     className="h-40 w-full rounded-xl object-cover"
@@ -169,7 +169,7 @@ export default function AdminStoreReviewProducts({ user, storeId }: Props) {
                 {product.imageUrls.length > 1 && (
                   <div className="mt-3 grid grid-cols-4 gap-2">
                     {product.imageUrls.slice(1).map((url, index) => (
-                      <img
+                      <img loading="lazy" decoding="async"
                         key={url}
                         src={url}
                         alt={`${product.title} ${index + 2}`}

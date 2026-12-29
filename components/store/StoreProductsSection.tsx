@@ -331,7 +331,7 @@ export default function StoreProductsSection({
           {products.map((product) => (
             <article key={product.id} className="rounded-2xl border border-gray-200 p-4">
               {product.imageUrls[0] ? (
-                <img src={product.imageUrls[0]} alt={product.title} className="h-40 w-full rounded-xl object-cover" />
+                <img loading="lazy" decoding="async" src={product.imageUrls[0]} alt={product.title} className="h-40 w-full rounded-xl object-cover" />
               ) : (
                 <div className="flex h-40 items-center justify-center rounded-xl border-2 border-dashed border-red-200 bg-red-50 text-sm font-semibold text-red-600">Falta imagen obligatoria</div>
               )}
@@ -448,13 +448,13 @@ export default function StoreProductsSection({
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
               {form.imageUrls.map((url, index) => (
                 <div key={url} className="relative overflow-hidden rounded-xl border border-gray-200 bg-white">
-                  <img src={url} alt={`Foto actual ${index + 1}`} className="h-24 w-full object-cover" />
+                  <img loading="lazy" decoding="async" src={url} alt={`Foto actual ${index + 1}`} className="h-24 w-full object-cover" />
                   <button type="button" onClick={() => setForm((current) => ({ ...current, imageUrls: current.imageUrls.filter((item) => item !== url) }))} className="absolute right-1 top-1 rounded-full bg-black/70 px-2 py-1 text-xs font-bold text-white" aria-label="Quitar foto">×</button>
                 </div>
               ))}
               {newFilePreviews.map(({ file, url }, index) => (
                 <div key={`${file.name}-${index}`} className="overflow-hidden rounded-xl border-2 border-blue-300 bg-white">
-                  <img src={url} alt={`Nueva foto ${index + 1}`} className="h-24 w-full object-cover" />
+                  <img loading="lazy" decoding="async" src={url} alt={`Nueva foto ${index + 1}`} className="h-24 w-full object-cover" />
                   <div className="truncate px-2 py-1 text-[10px] font-medium text-gray-600">{file.name}</div>
                 </div>
               ))}
